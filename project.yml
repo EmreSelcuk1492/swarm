@@ -1,0 +1,31 @@
+name: SWARM
+options:
+  bundleIdPrefix: com.emrecanselcuk
+  deploymentTarget:
+    macOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.8.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SWARM:
+    type: application
+    platform: macOS
+    sources: [Sources/SWARM]
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: SWARM
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        LSUIElement: false
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "© 2026 Emre Selcuk"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.emrecanselcuk.swarm
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_STRICT_CONCURRENCY: minimal
